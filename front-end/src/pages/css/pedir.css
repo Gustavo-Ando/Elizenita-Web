@@ -1,0 +1,106 @@
+/* Pedir */
+.pedir-area {
+	width: 80%;
+	margin: 0px auto;
+	margin-bottom: 50px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	padding: 20px;
+	gap: 20px;
+}
+
+/* first-section */
+.pedir-general {
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.pedir-general > .image-segment {
+	width: 80%;
+	margin: 20px auto;
+	margin-top: 20px;
+}
+
+.pedir-general > h1 {
+	font-size: 24pt;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-bottom: 10px;
+}
+
+.pedir-buy {
+	margin-top: auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.pedir-buy > .price {
+	margin: 0px;
+	font-size: 20pt;
+}
+
+.pedir-buy > .buy-button {
+	background-color: var(--accent);
+	border-radius: 100px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+
+	transition: background-color 0.5s;
+}
+
+.pedir-buy > .buy-button:hover {
+	background-color: var(--dark-accent);
+}
+
+.pedir-buy > .buy-button > p {
+	color: var(--white);
+	margin: 0px;
+	padding: 10px 25px;
+}
+
+/* second-section */
+.pedir-info {
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.pedir-details > form {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.pedir-details > form > label > h2 {
+	text-align: start;
+	margin: 0px;
+	margin-top: 20px;
+}
+
+/* observations */
+.pedir-obs {
+	grid-column: span 2;
+}
+
+.pedir-obs > h2 {
+	margin: 0px;
+	text-align: left;
+}
+.pedir-obs > textarea {
+	width: 100%;
+}
+
+@media (max-width: 700px) {
+	.pedir-area {
+		grid-template-columns: 1fr;
+	}
+
+	.pedir-obs {
+		grid-column: span 1;
+	}
+}
+

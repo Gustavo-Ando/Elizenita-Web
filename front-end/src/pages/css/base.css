@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Lexend:wght@100..900&display=swap');
+
+/* General */
+:root {
+	--white: #FFFFFF;
+	--light-gray: #EEEEEE;
+	--gray: #6E6E6E;
+
+	--dark-accent: 0;
+	--accent: 0;
+	--light-accent: 0;
+	--pale-accent: 0;
+	--page-count: 0;
+}
+
+* {
+	color: --var(gray);
+	background-color: --var(white);
+	font-family: "Atkinson Hyperlegible", sans-serif;
+	font-weight: 400;
+
+	user-select:none;
+}
+
+html {
+	background-color: var(--accent);
+}
+
+body {
+	margin: 0px;
+	padding: 0px;
+	background-color: var(--white);
+	min-height: 100vh;
+}
+
+#root {
+	min-height: 100vh;
+}
+
+#root > div {
+	min-height: 100vh;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+#root > div > div {
+	flex: 1;
+}
+
+h1 {
+	text-align: center;
+	font-family: "Lexend";
+	font-weight: 600;
+	font-size: 42pt;
+	color: var(--dark-accent);
+
+	margin: 0px;
+}
+
+h2 {
+	text-align: center;
+	font-size: 28pt;
+	color: var(--black);
+	
+	margin: 0px;
+
+	margin-bottom: 50px;
+}
+
+p {
+	font-size: 16pt;
+	color: var(--gray);
+	text-align: justify;
+	text-justify: inter-word;
+	
+	margin: 0px;
+	user-select: text;
+}
+
+/* image circles */
+.image-segment {
+	aspect-ratio: 1 / 1;
+	width: 30%;
+	margin: auto 0px;
+	overflow: visible;
+	border-radius: 50%;
+	position: relative;
+	z-index: 0;
+}
+
+.image{
+	aspect-ratio: 1 / 1;
+	border-radius: 50%;
+	overflow: hidden;
+	border: 5px solid var(--dark-accent);
+}
+
+.image img {
+	height: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.image-circle {
+	height: 100%;
+	width: 100%;
+	position: absolute;
+	overflow: visible;
+	border-radius: 50%;
+
+	z-index: -1;
+
+	background-color: var(--accent);
+	
+	top: 3%;
+	left: 6%;
+}
+
+.image-circle:nth-child(2) {
+
+	background-color: var(--light-accent);
+	
+	top: -6%;
+	left: 3%;
+}
+
+/* textarea */
+textarea {
+	resize: none;
+	border: 1px solid var(--gray);
+	border-radius: 20px;
+	height: 5rem;
+	padding: 10px;
+	margin: 2px;
+}
+
+textarea:focus {
+	border: 1px solid var(--accent);
+	outline: 1px solid var(--accent);
+}
+
+/* form - dropdown */
+select {
+	appearance: none;
+	width: calc(100% - 2px);
+	margin: 1px auto;
+	font-size: 14pt;
+	border: 1px solid var(--gray);
+	padding: 10px;
+	border-radius: 50px;
+	background-color: var(--white);
+	background-image: url(https://cdn-icons-png.flaticon.com/256/54/54470.png);
+	background-repeat: no-repeat;
+	background-position: calc(100% - 10px - 5px) center;
+	background-size: 10px;
+	cursor: pointer;
+}
+
+select:open {
+	border: 1px solid var(--accent);
+	outline: 1px solid var(--accent);
+
+}
+
+select:invalid {
+	border: 1px solid var(--dark-accent);
+	outline: 1px solid var(--dark-accent);
+
+}
+
+/* form - text */
+input[type="text"], input[type="number"], input[type="password"], input[type="tel"], input[type="email"] {
+	margin: 2px;
+	min-size: 0px;
+	flex: 1;
+	
+	font-size: 14pt;
+	border: 1px solid var(--gray);
+	padding: 10px;
+	border-radius: 50px;
+}
+
+input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:focus, input[type="tel"]:focus, input[type="email"]:focus {
+	outline: 2px solid var(--accent);
+	border: 1px solid var(--accent);
+}
+
+input:invalid {
+	border: 1px solid var(--dark-accent);
+	outline: 1px solid var(--dark-accent);
+}
+
+input:invalid::placeholder {
+	color: var(--accent);
+}
+
+
+input[type='number'] {
+    -moz-appearance:textfield;
+	text-align: right;
+}
+
+input[type='number']::placeholder {
+	text-align: left;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+/* form - submit, button */
+input[type=submit], button {
+	font-size: 14pt;
+	border-radius: 50px;
+
+	padding: 10px 50px;
+	border: none;
+	color: var(--white);
+	background-color: var(--accent);
+
+	transition: background-color 0.25s;
+}
+
+input[type=submit]:hover, button:hover {
+	background-color: var(--dark-accent);
+}
+
+/* dialog */
+/* Disable scroll*/
+dialog , dialog::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+	background-color: #00000000;
+}
+
+dialog {
+	border: none;
+	border-radius: 20px;
+	padding: 40px;
+	box-shadow: 0px 25px 50px #00000080;
+}
+
+dialog > form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+dialog > form > div {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin-bottom: 10px;
+}
+
+dialog > form > div > p {
+	text-align: center;
+}

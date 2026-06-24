@@ -1,0 +1,33 @@
+.info-area {
+	display: flex;
+	flex-direction: column;
+	width: 80%;
+	margin: 0px auto;
+	margin-bottom: 50px;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+}
+
+form input {
+	flex: 1;
+}
+
+
+form h2 {
+	margin: 0px;
+	text-align: left;
+	font-size: 20pt;
+	margin-top: 20px;
+}
+
+form h1 {
+	font-size: 24pt;
+	margin-top: 50px;
+}
+
+form input[type="submit"] {
+	margin-top: 50px;
+}

@@ -1,0 +1,107 @@
+@property --transition {
+	syntax: '<number>'; /* <- defined as type number for the transition to work */
+	initial-value: 0;
+	inherits: false;
+}
+
+@keyframes anim {
+	from {--transition: 0;}
+	to {--transition: 1;}
+}
+
+/* Navigation */
+nav {
+	margin: 0px;
+	margin-bottom: 70px;
+	width: 100%;
+	user-select: none;
+}
+
+.navigation {
+	list-style-type: none;
+	padding: 5px 0px;
+	margin: 0px;
+	display: flex;
+	justify-content: center;
+	background-color: var(--accent);
+}
+
+#nav-selector {
+	position: relative;
+	left: calc(
+		(
+			((var(--transition) * var(--next-page-index)) + ((1 - var(--transition)) * var(--page-index)))
+			- 0.5 * (var(--page-count) - 1)
+		) * min(20%, 150px)
+	);
+	/* 
+	
+			(var(--transition)*var(--next-page-index) + (1-var(--transition))*var(--page-index))
+	 * */
+	right: 0px;
+	top: -5px;
+	margin-inline: auto;
+	width: 20%;
+	max-width: 150px;
+	height: 5px;
+	background-color: var(--dark-accent);
+	border-radius: 5px;
+}
+
+.navigation li {
+	width: 20%;
+	max-width: 150px;
+}
+
+.navigation li a {
+	display: block;
+	text-align: center;
+	text-decoration: none;
+
+	padding: 5px 0px;
+	font-size: 1rem;
+	height: 1rem;
+	line-height: 1rem;
+
+	color: var(--pale-accent);
+	font-weight: 700;
+
+	border-right: 1px solid white;
+	transition: color 0.1s;
+}
+
+.navigation li:last-child a{
+	border: none;
+}
+
+.navigation li a:hover {
+	color: var(--white);
+}
+
+/* Media query - Navigation */
+@media (max-width: 600px) {
+	.navigation {
+		flex-direction: column;
+		padding-bottom: 10px;
+	}
+
+	.navigation li {
+		width: 50%;
+		min-width: 300px;
+		margin: 0px auto;
+	}
+	.navigation li a{
+		padding: 10px 0px;
+		border-right: none;
+		border-bottom: 1px solid white;
+	}
+
+	#nav-selector {
+		width: calc(50% * var(--transition));
+		min-width: calc(300px * var(--transition));
+		max-width: none;
+		left: 0px;
+		top: calc((var(--next-page-index) - var(--page-count) + 1) * (10px * 2 + 1rem + 1px) - 10px - 5px / 2 + 1px / 2);
+		/* (index - 2) * (padding * 2 + height + border) - navigation_padding - selector_height/2 + border/2 - bar_padding*/
+	}
+}

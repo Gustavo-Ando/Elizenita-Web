@@ -1,0 +1,39 @@
+/* Segments */
+.segment {
+	width: 100%;
+	max-width: 1000px;
+	margin: 0px auto;
+	display: flex;
+	flex-flow: row no-wrap;
+	justify-content: center;
+	margin-bottom: 80px;
+}
+
+.segment .text-segment {
+	width: 50%;
+	margin: 0px 30px;
+}
+
+
+
+/* Media query - Segment */
+@media (max-width: 700px) {
+	.segment {
+		flex-direction: column;
+		margin-bottom: 150px;
+	}
+
+	.segment .image-segment { order: 1; }
+	.segment .text-segment { order: 2; }
+
+	.segment .image-segment {
+		margin: 10px auto;
+		min-width: 300px;
+		width: 50%;
+	}
+	.segment .text-segment {
+		margin: 10px auto;
+		width: 80%;
+	}
+}
+

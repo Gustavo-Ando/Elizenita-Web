@@ -1,0 +1,69 @@
+/* Footer */
+footer {
+	background-color: var(--accent);
+	padding-top: 20px;
+	float: bottom;
+}
+
+footer ul {
+	list-style-type: none;
+	padding: 5px 0px;
+	margin: 0px auto;
+	display: flex;
+	justify-content: center;
+	
+}
+
+
+footer > ul > li {
+	width: 20%;
+	max-width: 1000px;
+
+	border-right: var(--white) solid 1px;
+}
+
+footer > ul > li:last-child{
+	border-right: none;
+}
+
+footer > ul > li > ul {
+	flex-direction: column;
+}
+
+footer > ul > li > ul > li {
+	color: var(--white);
+	margin-left: 20px;
+}
+
+footer > ul > li > ul > li.footer-header {
+	font-weight: 700;
+	margin-left: 10px;
+}
+
+@media (max-width: 600px) {
+	footer > ul {
+		display: grid;
+		grid-template-columns: 50%;
+		grid-auto-rows: 1fr; /* Makes all cells the same height*/ 
+	}
+
+	footer > ul > li {
+		width: 100%;
+		border-right: none;
+		border-bottom: var(--white) solid 1px;
+	}
+	
+	footer > ul > li:last-child {
+		border-bottom: none;	
+	}
+	
+	footer > ul > li > ul{
+		margin: auto 0px; /* ??? */
+	}
+	
+	footer > ul > li > ul > li, footer > ul > li > ul > li.footer-header{
+		margin-left: 0px;
+		text-align: center;
+	}
+}	
+

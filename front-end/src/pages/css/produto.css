@@ -1,0 +1,143 @@
+/* Buy */
+.produto-area {
+	width: 80%;
+	margin: 0px auto;
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	padding: 20px;
+	gap: 50px 20px;
+	align-items: start;
+	margin-bottom: 100px
+}
+
+/* first-section */
+.produto-general {
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.produto-area > * > h1 {
+	font-size: 24pt;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-bottom: 10px;
+}
+
+.produto-general > .image-segment {
+	width: 80%;
+	align-self: center;
+	margin: 30px 0px;
+}
+
+/* second-section */
+.produto-info {
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.produto-buy {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.produto-buy > .price {
+	margin: 0px;
+	font-size: 20pt;
+}
+
+.produto-buy-button {
+	background-color: var(--accent);
+	border-radius: 100px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+
+	transition: background-color 0.5s;
+}
+
+.produto-buy-button:hover {
+	background-color: var(--dark-accent);
+}
+
+.produto-buy-button > p {
+	color: var(--white);
+	margin: 0px;
+	padding: 10px 25px;
+}
+
+.produto-details {
+	border-top: 2px solid var(--light-accent);
+	border-bottom: 2px solid var(--light-accent);
+	margin-top: 20px;
+	margin-bottom: 20px;
+	padding-bottom: 20px;
+}
+
+.produto-details > h2 {
+	text-align: start;
+	margin: 0px;
+	margin-top: 20px;
+}
+
+.produto-pessoa h2, .produto-endereco h2 {
+	margin-bottom: 10px;
+}
+
+.produto-pessoa > *{
+	text-align: start;
+}
+
+.produto-endereco > * {
+	text-align: end;
+}
+
+.produto-timeline {
+	grid-column: span 2;
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	border-top: 2px solid var(--light-accent);
+	padding-top: 50px;
+}
+
+.produto-timepoint {
+	display: flex;
+	flex-direction: column;
+}
+
+.produto-timepoint > i {
+	color: var(--light-gray);
+	margin: auto auto;
+}
+
+.produto-timepoint > p {
+	text-align: center;
+}
+
+.produto-timepoint-active > i {
+	color: var(--dark-accent);
+}
+
+.produto-timepoint-active > p {
+	color: var(--black);
+}
+
+@media (max-width: 700px) {
+	.produto-area {
+		grid-template-columns: 1fr;
+	}
+
+	.produto-pessoa > *, .produto-endereco > * {
+		text-align: center; 
+	}
+
+	.produto-timeline {
+		grid-column: span 1;
+		grid-template-columns: repeat(1, 1fr);
+		gap: 50px;
+	}
+}

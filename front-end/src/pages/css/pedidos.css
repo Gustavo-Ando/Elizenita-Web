@@ -1,0 +1,85 @@
+.area-pedidos {
+	display: flex;
+	flex-direction: column;
+	width: 80%;
+	gap: 10px;
+	margin: 0px auto;
+
+	margin-bottom: 50px;
+}
+
+.request {
+	display: flex;
+	gap: 20px;
+	flex-direction: column;
+	padding-bottom: 10px;
+	border-bottom: 2px solid var(--accent);
+}
+
+.request .general {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	
+	row-gap: 20px;
+}
+
+.request:last-child{
+	border: none;
+}
+
+.request h1 {
+	text-align: left;
+	font-size: 20pt;
+}
+
+.request h2 {
+	text-align: left;
+	font-size: 16pt;
+	margin: 0;
+}
+
+.request p {
+	text-align: left;
+	font-size: 14pt;
+}
+
+.request i {
+	text-align: left;
+	font-size: 20pt;
+	color: var(--dark-accent);
+}
+
+.general > div {
+	display: flex;
+	flex-direction: column;
+}
+
+.general > div:nth-child(3n + 1) > :is(h1, h2, p, i) {
+	text-align: left;
+}
+
+.general > div:nth-child(3n + 2) > :is(h1, h2, p, i) {
+	text-align: center;
+}
+
+.general > div:nth-child(3n) > :is(h1, h2, p, i) {
+	text-align: right;
+}
+
+.obs {
+	grid-column: span 3;
+}
+
+.contact {
+	grid-column: 1 / span 3;
+	grid-row: 3;
+	margin-bottom: 20px;
+}
+
+.contact h2:not(:first-of-type) {
+	margin-top: 10px;
+}
+
+.details {
+	display: none;
+}

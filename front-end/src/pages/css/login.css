@@ -1,0 +1,25 @@
+.login-area {
+	width: 100vw;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.login-area > h1 {
+	margin-bottom: 50px;
+}
+
+#login-form {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+#login-form > .invalid {
+	border: 1px solid #cc442c;
+	outline: 1px solid #cc442c;
+}
+

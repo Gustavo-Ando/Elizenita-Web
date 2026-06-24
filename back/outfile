@@ -1,0 +1,108 @@
+-- \restrict EpPtqw7kZMJpKtifhAsscHdphMFjAMfjKcEc7lA2oIoRXnPeUjfYsZjqUq5kbLs
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+-- Restart DB
+
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
+GRANT ALL ON SCHEMA public TO postgres;
+GRANT ALL ON SCHEMA public TO public;
+
+-- Enums
+-- CREATE TYPE public.enum_tipo AS ENUM ('cachorro', 'coelho', 'dinossauro', 'elefante', 'galinha', 'gato', 'girafa', 'lhama', 'polvo', 'raposa', 'unicórnio', 'urso');
+CREATE TYPE public.enum_tipo AS ENUM ('cavalo', 'galinha', 'gato', 'girafa', 'lhama', 'pato', 'rinoceronte', 'tartaruga', 'tigre', 'unicórnio');
+CREATE TYPE public.enum_cor AS ENUM ('preto', 'cinza', 'branco', 'vermelho', 'laranja', 'amarelo', 'verde', 'azul', 'indigo', 'violeta', 'rosa');
+CREATE TYPE public.enum_tamanho AS ENUM('pequeno', 'médio', 'grande');
+CREATE TYPE public.enum_status_pedido AS ENUM('novo', 'pago', 'enviado', 'recebido');
+CREATE TYPE public.enum_status_produto AS ENUM('venda', 'reservado', 'pago', 'enviado', 'recebido');
+
+--
+-- Name: usuarios; Type: TABLE; Schema: public; Owner: me
+--
+
+CREATE TABLE public.usuarios (
+	nome TEXT NOT NULL,
+	password VARCHAR(64) NOT NULL,
+	token VARCHAR(64) NOT NULL,
+	PRIMARY KEY (nome, password)
+);
+
+ALTER TABLE public.usuarios OWNER TO me;
+
+--
+-- Name: pessoas; Type: TABLE; Schema: public; Owner: me
+--
+
+CREATE TABLE public.pessoas (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	nome TEXT NOT NULL,
+	telefone TEXT NOT NULL,
+	email TEXT NOT NULL,
+	cidade TEXT NOT NULL,
+	endereco TEXT NOT NULL,
+	complemento TEXT,
+	cep TEXT NOT NULL
+);
+
+ALTER TABLE public.pessoas OWNER TO me;
+
+--
+-- Name: produtos; Type: TABLE; Schema: public; Owner: me
+--
+
+CREATE TABLE public.produtos (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    nome VARCHAR(255) NOT NULL,
+	tipo public.enum_tipo,
+	preco REAL NOT NULL,
+	tamanho public.enum_tamanho,
+	cor_primaria public.enum_cor,
+	cor_secundaria public.enum_cor,
+	descricao TEXT,
+	imagem BYTEA,
+	status public.enum_status_produto NOT NULL,
+
+	id_pessoa INTEGER references public.pessoas(id)
+);
+
+ALTER TABLE public.produtos OWNER TO me;
+
+
+--
+-- Name: pedidos; Type: TABLE; Schema: public; Owner: me
+--
+
+CREATE TABLE public.pedidos (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+	tipo public.enum_tipo,
+	preco REAL NOT NULL,
+	tamanho public.enum_tamanho,
+	cor_primaria public.enum_cor,
+	cor_secundaria public.enum_cor,
+	observacao TEXT,
+	status public.enum_status_pedido NOT NULL,
+	
+	id_pessoa INTEGER references public.pessoas(id) NOT NULL
+);
+
+ALTER TABLE public.pedidos OWNER TO me;
+
+
+
+-- \unrestrict EpPtqw7kZMJpKtifhAsscHdphMFjAMfjKcEc7lA2oIoRXnPeUjfYsZjqUq5kbLs
+
